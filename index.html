@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panah Menuju Masa Depan</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(to bottom, #020111, #191970);
+      overflow:hidden;
+      height:100vh;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .container{
+      width:90%;
+      max-width:500px;
+      text-align:center;
+      background: rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter: blur(8px);
+      box-shadow:0 0 20px rgba(255,255,255,0.2);
+    }
+
+    h1{
+      margin-bottom:20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{ text-shadow:0 0 10px cyan; }
+      to{ text-shadow:0 0 25px #00ffff; }
+    }
+
+    select,input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:15px;
+      margin:10px 0;
+      font-size:16px;
+      outline:none;
+    }
+
+    button{
+      padding:14px 30px;
+      border:none;
+      border-radius:20px;
+      background: linear-gradient(45deg,#00c6ff,#0072ff);
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 20px cyan;
+    }
+
+    .result{
+      margin-top:20px;
+      font-size:22px;
+      min-height:50px;
+    }
+
+    /* Panah */
+    .arrow{
+      position:absolute;
+      bottom:120px;
+      left:-200px;
+      font-size:70px;
+      animation:none;
+    }
+
+    @keyframes moveArrow{
+      0%{
+        left:-200px;
+      }
+      100%{
+        left:110%;
+      }
+    }
+
+    /* Roket */
+    .rocket{
+      position:absolute;
+      bottom:-200px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:80px;
+      opacity:0;
+    }
+
+    @keyframes rocketFly{
+      0%{
+        bottom:-200px;
+        opacity:1;
+      }
+      100%{
+        bottom:120%;
+        opacity:0;
+      }
+    }
+
+    .stars span{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:white;
+      border-radius:50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:0.2;}
+      50%{opacity:1;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="container">
+    <h1>🚀 Panah Menuju Masa Depan</h1>
+
+    <select id="cita">
+      <option value="">Pilih cita-cita</option>
+      <option>Dokter</option>
+      <option>Programmer</option>
+      <option>Atlet</option>
+      <option>Guru</option>
+      <option>Polisi</option>
+      <option>Pengusaha</option>
+      <option>TNI</option>
+      <option>Content Creator</option>
+    </select>
+
+    <input type="text" id="harapan" placeholder="Tulis harapanmu...">
+
+    <button onclick="jalankanAnimasi()">
+      Mulai Masa Depan ✨
+    </button>
+
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <div class="arrow" id="arrow">➡️</div>
+  <div class="rocket" id="rocket">🚀</div>
+
+  <script>
+    // Bintang
+    const stars = document.querySelector(".stars");
+
+    for(let i=0;i<80;i++){
+      let star = document.createElement("span");
+
+      star.style.top = Math.random()*100+"%";
+      star.style.left = Math.random()*100+"%";
+      star.style.animationDelay = Math.random()*3+"s";
+
+      stars.appendChild(star);
+    }
+
+    function jalankanAnimasi(){
+
+      const cita = document.getElementById("cita").value;
+      const harapan = document.getElementById("harapan").value;
+      const hasil = document.getElementById("hasil");
+
+      if(cita === "" || harapan === ""){
+        hasil.innerHTML = "⚠️ Pilih cita-cita dan isi harapan dulu!";
+        return;
+      }
+
+      // Panah bergerak
+      const arrow = document.getElementById("arrow");
+      arrow.style.animation = "moveArrow 4s linear";
+
+      // Roket
+      const rocket = document.getElementById("rocket");
+
+      setTimeout(()=>{
+        rocket.style.animation = "rocketFly 4s ease-in forwards";
+      },2000);
+
+      // Hasil
+      hasil.innerHTML = `
+        🌟 Cita-cita: <b>${cita}</b><br>
+        💭 Harapan: "${harapan}"<br><br>
+        🚀 Semoga Berhasil Menuju Masa Depan!
+      `;
+
+      // Reset animasi
+      setTimeout(()=>{
+        arrow.style.animation = "none";
+        rocket.style.animation = "none";
+      },5000);
+    }
+  </script>
+
+</body>
+</html>
